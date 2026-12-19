@@ -1,17 +1,29 @@
-# KASPA EXPLORER
+# DNCoin Explorer
 
-This is the source code for Kaspa Explorer [https://explorer.kaspa.org](https://explorer.kaspa.org) written in JS with React.JS library.
+A React frontend block explorer for DNCoin (`DNC`). Forked from
+[lAmeR1/kaspa-explorer](https://github.com/lAmeR1/kaspa-explorer).
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+It reads chain data from a DNCoin indexer REST API (for example
+[dncoin-indexer](https://github.com/syetynavestioxoto-sudo/dncoin-indexer)) and
+renders blocks, transactions and addresses using the `dnc:` prefix.
+
+## Configuration
+
+`src/explorer_constants.js` defaults to a local indexer:
+
+- `REACT_APP_API_SERVER` — REST base URL (default `http://localhost:8500`)
+- `WS_SERVER` — websocket endpoint (default `ws://localhost:8500`)
+- `REACT_APP_NETWORK` — `mainnet` (default) or `testnet-10`
+
+Address prefix is `dnc:` (testnet `dnctest:`), ticker `DNC`, and BPS is 1.
 
 ## Development
 
-For developing this you need Node.JS and just npm install.
+```bash
+npm install
+npm start
+```
 
-## Any ideas?
+Build for production with `npm run build`.
 
-Do you have any new ideas, wishes or bugs? Contact @lAmeR^#7173 at Discord.
-
-## DONATION ♥
-
-Please consider a donation for my work: [kaspa:qqkqkzjvr7zwxxmjxjkmxxdwju9kjs6e9u82uh59z07vgaks6gg62v8707g73](https://explorer.kaspa.org/addresses/kaspa:qqkqkzjvr7zwxxmjxjkmxxdwju9kjs6e9u82uh59z07vgaks6gg62v8707g73)
+Donations / support: use any `dnc:` address; this fork is community maintained.

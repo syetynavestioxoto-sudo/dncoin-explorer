@@ -138,10 +138,10 @@ const BlockInfo = () => {
                                     <Col className="blockinfo-value-mono" lg={10}>{blockInfo.verboseData.hash}
                                         <CopyButton text={blockInfo.verboseData.hash}/>
                                         <OverlayTrigger
-                                            overlay={<Tooltip id="tooltip-kgi">Open in Kaspa Graph Inspector</Tooltip>}>
+                                            overlay={<Tooltip id="tooltip-kgi">Open in DNCoin DAG inspector</Tooltip>}>
                                             <span>
                                                 <BiNetworkChart className="ms-2 copy-symbol" size="20" onClick={() => {
-                                                    window.open(`https://kgi.kaspad.net/?hash=${id}`, '_blank');
+                                                    window.open(`http://localhost:8500/?hash=${id}`, '_blank');
                                                 }}/>
                                             </span>
                                         </OverlayTrigger>
@@ -277,7 +277,7 @@ const BlockInfo = () => {
                                                                 <><Col xs={12} sm={8} md={9} lg={9} xl={8} xxl={7}
                                                                        className="text-truncate">
                                                                     <a className="blockinfo-link"
-                                                                       href={`https://katnip.kaspad.net/tx/${txInput.previousOutpoint.transactionId}`}
+                                                                       href={`http://localhost:8500/tx/${txInput.previousOutpoint.transactionId}`}
                                                                        target="_blank">
                                                                         TX
                                                                         #{txInput.previousOutpoint.index || 0} {txInput.previousOutpoint.transactionId}

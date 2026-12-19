@@ -1,38 +1,38 @@
-let SOCKET_SERVER = process.env.WS_SERVER || "wss://api.kaspa.org";
+let SOCKET_SERVER = process.env.WS_SERVER || "ws://localhost:8500";
 let SUFFIX = ""
-let API_SERVER = process.env.REACT_APP_API_SERVER || ""
-let ADDRESS_PREFIX = "kaspa:"
-let KASPA_UNIT = "KAS"
+let API_SERVER = process.env.REACT_APP_API_SERVER || "http://localhost:8500"
+let ADDRESS_PREFIX = "dnc:"
+let KASPA_UNIT = "DNC"
 
 let BPS = 1
 
 
 switch (process.env.REACT_APP_NETWORK) {
     case "testnet-10":
-        SOCKET_SERVER = "wss://api-tn10.kaspa.org";
-        ADDRESS_PREFIX = "kaspatest:"
+        SOCKET_SERVER = "ws://localhost:8500";
+        ADDRESS_PREFIX = "dnctest:"
         if (!API_SERVER) {
-            API_SERVER = "https://api-tn10.kaspa.org"
+            API_SERVER = "http://localhost:8500"
         }
         SUFFIX = " TN10"
-        KASPA_UNIT = "TKAS"
+        KASPA_UNIT = "TDNC"
         break;
     case "testnet-11":
-        SOCKET_SERVER = "wss://api-tn11.kaspa.org";
-        ADDRESS_PREFIX = "kaspatest:"
+        SOCKET_SERVER = "ws://localhost:8500";
+        ADDRESS_PREFIX = "dnctest:"
         if (!API_SERVER) {
-            API_SERVER = "https://api-tn11.kaspa.org"
+            API_SERVER = "http://localhost:8500"
         }
         SUFFIX = " TN11"
-        KASPA_UNIT = "TKAS"
-        BPS = 10
+        KASPA_UNIT = "TDNC"
+        BPS = 1
         break;
 
     // mainnet
     default:
-        SOCKET_SERVER = "wss://api.kaspa.org";
+        SOCKET_SERVER = "ws://localhost:8500";
         if (!API_SERVER) {
-            API_SERVER = "https://api.kaspa.org"
+            API_SERVER = "http://localhost:8500"
         }
         break;
 }
